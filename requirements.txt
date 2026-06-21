@@ -1,0 +1,8 @@
+ccxt
+numpy
+pandas
+matplotlib
+scikit-learn
+xgboost
+joblib
+python-dotenv
