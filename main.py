@@ -3,6 +3,13 @@ import os
 import sys
 import time
 
+# Redirected/piped stdout on Windows defaults to cp1252, which can't encode
+# characters like ↑/→ used in the live-loop status prints — reconfigure to
+# UTF-8 so logging to a file never crashes mid-loop.
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
+
 import ccxt
 import numpy as np
 import pandas as pd
@@ -697,13 +704,16 @@ def main():
 
     # ── Live / paper mode: enter trading loop ─────────────────────────────────
     if args.live or args.paper:
+        # Save instead of plt.show() — a blocking GUI window would stall an
+        # unattended live/paper loop until someone closes it.
         plt.figure(figsize=(10, 4))
         plt.barh(importance_df["feature"], importance_df["importance"])
         plt.gca().invert_yaxis()
         plt.title("Top 8 Feature Importances")
         plt.xlabel("Importance")
         plt.tight_layout()
-        plt.show()
+        plt.savefig("feature_importance.png")
+        plt.close()
         run_live_trading(model, exchange, paper=args.paper)
         return
 
