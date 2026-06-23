@@ -7,8 +7,8 @@ import time
 # characters like ↑/→ used in the live-loop status prints — reconfigure to
 # UTF-8 so logging to a file never crashes mid-loop.
 if hasattr(sys.stdout, "reconfigure"):
-    sys.stdout.reconfigure(encoding="utf-8")
-    sys.stderr.reconfigure(encoding="utf-8")
+    sys.stdout.reconfigure(encoding="utf-8", line_buffering=True, write_through=True)
+    sys.stderr.reconfigure(encoding="utf-8", line_buffering=True, write_through=True)
 
 import ccxt
 import numpy as np
